@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam Su — Full-Stack Developer · Cloud &amp; DevOps Engineer · Application Support</title>
+<meta name="description" content="Portfolio of Sam Su — Full-Stack Developer, Cloud &amp; DevOps Engineer, and Application Support Engineer based in Melbourne, VIC.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #CEE1E3;
+    --bg-deep: #BFD6D9;
+    --ink: #262A2E;
+    --muted: #545E63;
+    --accent: #3E827E;
+    --accent-soft: #A9CBC9;
+    --accent-tint: #DCEBEA;
+    --gold: #9C6B1E;
+    --gold-tint: #F2E6C9;
+    --line: rgba(38,42,46,0.2);
+    --card: rgba(255,255,255,0.35);
+    --maxw: 980px;
+    --col-label-w: 210px;
+    --col-gap: 36px;
+    --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  *,*::before,*::after{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *,*::before,*::after{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img{ max-width: 100%; display: block; }
+  a{ color: inherit; }
+  :focus-visible{ outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  h1,h2,h3{
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 0.4em;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  h2{ font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.15rem); text-align: center; }
+  h3{ font-size: 1.15rem; font-weight: 600; }
+
+  p{ margin: 0 0 1em; color: var(--muted); }
+
+  .section{ padding: 84px 0; }
+  .section-head{ text-align: center; margin-bottom: 48px; }
+  .section-head p{ max-width: 560px; margin: 0 auto; }
+
+  /* dot progress eyebrow — increments once per section, a quiet page-position marker */
+  .dots{ display:flex; gap:7px; justify-content:center; margin-bottom:18px; }
+  .dots span{ width:6px; height:6px; border-radius:50%; background: var(--accent); display:block; }
+
+  .reveal{ opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.is-visible{ opacity: 1; transform: translateY(0); }
+
+  /* ---------- Nav ---------- */
+  header.site-nav{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(206,225,227,0.82);
+    backdrop-filter: blur(8px);
+  }
+  .nav-inner{
+    max-width: var(--maxw); margin: 0 auto; padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo{
+    font-family: var(--font-display); font-weight: 600; font-size: 0.98rem;
+    color: var(--ink); text-decoration: none;
+  }
+  .logo em{ font-style: normal; color: var(--muted); font-weight: 400; }
+  nav.nav-links{ display: flex; align-items: center; gap: 30px; }
+  nav.nav-links a{
+    text-decoration: none; font-size: 0.9rem; color: var(--muted);
+    position: relative; padding: 4px 0;
+  }
+  nav.nav-links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1.5px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  nav.nav-links a:hover::after, nav.nav-links a.active::after{ transform: scaleX(1); }
+  nav.nav-links a.active{ color: var(--ink); font-weight: 500; }
+
+  .nav-toggle{
+    display: none; background: none; border: 1px solid var(--line); border-radius: 8px;
+    width: 40px; height: 40px; cursor: pointer; align-items: center; justify-content: center;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:""; display:block; width: 18px; height: 1.5px; background: var(--ink);
+    position: relative; transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .nav-toggle span::before{ position:absolute; top:-6px; }
+  .nav-toggle span::after{ position:absolute; top:6px; }
+  .nav-toggle[aria-expanded="true"] span{ background: transparent; }
+  .nav-toggle[aria-expanded="true"] span::before{ transform: translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span::after{ transform: translateY(-6px) rotate(-45deg); }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding: 90px 0 30px; text-align: center; }
+  .hero h1{ font-size: clamp(2.6rem, 2rem + 3vw, 4rem); margin-bottom: 18px; }
+  .rule{ width: 64px; height: 3px; background: var(--accent); border: none; border-radius: 2px; margin: 0 auto 40px; }
+
+  .avatar{
+    width: 168px; height: 168px; margin: 0 auto 34px;
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    background: linear-gradient(150deg, var(--accent) 0%, #2C5E5B 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; color: #fff;
+    box-shadow: 0 18px 40px -18px rgba(38,42,46,0.4);
+  }
+
+  .role-line{ font-size: 1.05rem; color: var(--muted); margin-bottom: 20px; }
+  .role-line b{ color: var(--ink); font-weight: 600; }
+
+  .status-line{
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem;
+    color: var(--accent); background: var(--accent-tint); padding: 7px 16px;
+    border-radius: 999px; margin-bottom: 30px;
+  }
+  .dot-live{ width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  @media (prefers-reduced-motion: no-preference){ .dot-live{ animation: pulse 2.4s ease-in-out infinite; } }
+  @keyframes pulse{
+    0%,100%{ box-shadow: 0 0 0 0 rgba(62,130,126,0.35); }
+    50%{ box-shadow: 0 0 0 5px rgba(62,130,126,0); }
+  }
+
+  .hero-lede{ max-width: 580px; margin: 0 auto 8px; font-size: 1.02rem; }
+
+  .btn-row{ display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+  .btn{
+    font-family: var(--font-body); font-weight: 600; font-size: 0.92rem; text-decoration: none;
+    padding: 12px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn--primary{ background: var(--accent); color: #fff; }
+  .btn--primary:hover{ background: #326a67; }
+  .btn--ghost{ background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn--ghost:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Centered inline list (Skills / facts / awards / interests) ---------- */
+  .inline-block{ max-width: 760px; margin: 0 auto 34px; text-align: center; }
+  .inline-block:last-child{ margin-bottom: 0; }
+  .inline-label{
+    font-family: var(--font-display); font-weight: 600; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .inline-list{ font-size: 0.98rem; color: var(--ink); }
+  .inline-list .sep{ color: var(--accent-soft); margin: 0 10px; }
+
+  /* ---------- Two-column line list (Experience / Projects / Education) ---------- */
+  .line-list{ position: relative; }
+  .line-list::before{
+    content:""; position:absolute;
+    left: calc(var(--col-label-w) + (var(--col-gap) / 2));
+    top: 6px; bottom: 6px; width: 1px; background: var(--line);
+  }
+  .line-row{
+    position: relative; display: grid;
+    grid-template-columns: var(--col-label-w) 1fr;
+    gap: var(--col-gap);
+    padding: 34px 0;
+  }
+  .line-row:first-child{ padding-top: 0; }
+  .line-row:last-child{ padding-bottom: 0; }
+  .line-row::before{
+    content:""; position:absolute;
+    left: calc(var(--col-label-w) + (var(--col-gap) / 2) - 5px);
+    top: 5px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .line-label{ text-align: right; }
+  .line-label .when{ font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+  .line-label h3{ margin-bottom: 3px; }
+  .line-label .org{ font-size: 0.9rem; color: var(--muted); }
+  .line-body p{ margin-bottom: 10px; }
+  .line-body p:last-child{ margin-bottom: 0; }
+
+  .badge{
+    font-family: var(--font-body); font-weight: 600; font-size: 0.7rem;
+    padding: 4px 11px; border-radius: 999px; letter-spacing: 0.02em;
+    display: inline-block; margin-bottom: 10px;
+  }
+  .badge--accent{ background: var(--accent-tint); color: var(--accent); }
+  .badge--gold{ background: var(--gold-tint); color: var(--gold); }
+  .badge--neutral{ background: rgba(38,42,46,0.08); color: var(--muted); }
+
+  .stat-line{
+    font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .stat-line span{ color: var(--muted); font-family: var(--font-body); font-weight: 400; font-size: 0.88rem; }
+
+  .tag-row{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag-row span{
+    font-size: 0.76rem; color: var(--muted); background: rgba(38,42,46,0.06);
+    padding: 4px 10px; border-radius: 6px;
+  }
+  .link-row{ display: flex; gap: 16px; margin-top: 14px; }
+  .link-row a{
+    font-size: 0.8rem; text-decoration: none; color: var(--muted);
+    border-bottom: 1px dashed var(--line); padding-bottom: 1px;
+  }
+  .link-row a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Contact ---------- */
+  footer.contact{ padding: 90px 0 60px; text-align: center; }
+  .contact-avatar{
+    width: 128px; height: 128px; margin: 0 auto 26px;
+    border-radius: 58% 42% 48% 52% / 50% 55% 45% 50%;
+    background: linear-gradient(150deg, var(--accent) 0%, #2C5E5B 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: #fff;
+  }
+  .contact-name{ font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; margin-bottom: 14px; }
+  .contact-links{ display: flex; flex-direction: column; gap: 8px; font-size: 0.98rem; }
+  .contact-links a{ text-decoration: none; }
+  .contact-links a:hover{ color: var(--accent); }
+  .footer-note{ font-size: 0.8rem; color: var(--muted); margin-top: 46px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 720px){
+    .section{ padding: 60px 0; }
+    .nav-links{
+      position: fixed; top: 68px; left: 0; right: 0; background: var(--bg);
+      border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start;
+      padding: 20px 24px 28px; gap: 18px;
+      transform: translateY(-140%); opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .nav-links.open{ transform: translateY(0); opacity: 1; }
+    .nav-toggle{ display: flex; }
+
+    .line-list::before{ display: none; }
+    .line-row{ grid-template-columns: 1fr; gap: 8px; padding: 26px 0; border-top: 1px solid var(--line); }
+    .line-row:first-child{ border-top: none; }
+    .line-row::before{ display: none; }
+    .line-label{ text-align: left; }
+  }
+
+  @media (max-width: 460px){
+    .wrap{ padding: 0 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">Sam Su <em>· Full-Stack Developer</em></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero wrap">
+    <h1>Sam Su</h1>
+    <hr class="rule">
+    <!-- TODO: replace this initials placeholder with an <img src="your-photo.jpg" alt="Sam Su"> for a real photo -->
+    <div class="avatar" aria-hidden="true">SS</div>
+    <p class="role-line"><b>Full-Stack Developer</b> · <b>Cloud &amp; DevOps Engineer</b> · <b>Application Support Engineer</b></p>
+    <span class="status-line"><span class="dot-live"></span>Open to work — Melbourne, VIC</span>
+    <p class="hero-lede">Three years of experience turning requirements into shipped systems — from a production AWS serverless platform to a Kubernetes deployment benchmarked past 700 concurrent users. I gravitate toward the parts of software most people skip: the deployment pipeline, the monitoring dashboard, the connectivity bug under deadline pressure.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="mailto:yinfang.su.au@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/yinfang-su" target="_blank" rel="noopener">LinkedIn</a>
+      <!-- TODO: replace # with a hosted link to your resume PDF -->
+      <a class="btn btn--ghost" href="#" title="Add your resume file link here">Download résumé</a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="dots"><span></span></div>
+        <h2>About</h2>
+      </div>
+      <div class="inline-block reveal" style="text-align:left; max-width:700px;">
+        <p>I started my career managing complex banking relationships and cross-border payments for 400+ clients at China Construction Bank (Asia) — building a first-hand sense for what "production" means when real money and real people are on the other end of a system. A Master of Information Technology at Monash redirected that instinct toward software: I now design and ship cloud-native applications, with a particular interest in the AWS serverless stack and the observability that keeps it honest.</p>
+        <p>I'm not chasing one lane. Full-stack development, cloud infrastructure, and hands-on support are three sides of the same skill — understanding a system well enough to build it, run it, and help the person stuck in front of it. That range is what I bring to a team.</p>
+      </div>
+      <div class="inline-block reveal">
+        <p class="inline-label">Quick facts</p>
+        <p class="inline-list">Melbourne, VIC<span class="sep">·</span>M.IT, Monash University<span class="sep">·</span>AWS SAA (in progress)<span class="sep">·</span>3+ years experience</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="dots"><span></span><span></span></div>
+        <h2>Skills</h2>
+        <p>Grouped by how I actually use them — building, deploying, and storing data.</p>
+      </div>
+      <div class="inline-block reveal">
+        <p class="inline-label">Languages &amp; frameworks</p>
+        <p class="inline-list">Python<span class="sep">·</span>JavaScript<span class="sep">·</span>Node.js<span class="sep">·</span>Vue.js<span class="sep">·</span>Bash</p>
+      </div>
+      <div class="inline-block reveal">
+        <p class="inline-label">Cloud &amp; infrastructure</p>
+        <p class="inline-list">AWS Lambda<span class="sep">·</span>API Gateway<span class="sep">·</span>S3<span class="sep">·</span>RDS<span class="sep">·</span>DynamoDB<span class="sep">·</span>CloudWatch<span class="sep">·</span>Cognito<span class="sep">·</span>Amplify<span class="sep">·</span>IAM<span class="sep">·</span>SNS<span class="sep">·</span>Docker<span class="sep">·</span>Kubernetes<span class="sep">·</span>GitHub Actions</p>
+      </div>
+      <div class="inline-block reveal">
+        <p class="inline-label">Data &amp; tools</p>
+        <p class="inline-list">PostgreSQL<span class="sep">·</span>MySQL<span class="sep">·</span>Firebase<span class="sep">·</span>Git<span class="sep">·</span>LeanKit<span class="sep">·</span>MS Office<span class="sep">·</span>AI-assisted development</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <h2>Projects</h2>
+        <p>Three infrastructure problems — computer vision at the edge, container orchestration under load, and event-driven media processing.</p>
+      </div>
+
+      <div class="line-list">
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">Aug – Nov 2025 · team of 6</p>
+            <h3>EcoGenius</h3>
+            <p class="org">AI-powered sustainable living platform</p>
+          </div>
+          <div class="line-body">
+            <span class="badge badge--accent">Deployed</span>
+            <p>Led design of the AWS serverless backend — Lambda, API Gateway, RDS PostgreSQL, and Cloudinary — integrating the OpenAI Vision API for real-time waste classification for Melbourne residents. Weighed Lambda vs. EC2 and RDS vs. DynamoDB trade-offs, implemented CI/CD with AWS Amplify and GitHub, wired up CloudWatch for full observability, and diagnosed a persistent backend-to-database connectivity failure under deadline pressure.</p>
+            <div class="tag-row"><span>AWS Lambda</span><span>API Gateway</span><span>RDS PostgreSQL</span><span>OpenAI Vision API</span><span>CloudWatch</span></div>
+            <div class="link-row">
+              <!-- TODO: add real links -->
+              <a href="#" title="Add your GitHub link">GitHub ↗</a>
+              <a href="#" title="Add your live demo link">Live demo ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">1 month · High Distinction</p>
+            <h3>CloudPose</h3>
+            <p class="org">Containerised pose-estimation service</p>
+          </div>
+          <div class="line-body">
+            <span class="badge badge--gold">Benchmarked</span>
+            <p class="stat-line">23 → 700 <span>max concurrent users across pod-scaling experiments</span></p>
+            <p>Built a Python FastAPI pose-estimation service with JSON keypoint and annotated-image endpoints, containerised it, and provisioned a 3-node Kubernetes cluster on Oracle Cloud Infrastructure. Ran Locust load tests simulating 128 concurrent requests across pod counts of 1/2/4/8 on both OCI and Azure clusters.</p>
+            <div class="tag-row"><span>Kubernetes</span><span>Docker</span><span>FastAPI</span><span>OCI</span><span>Azure</span><span>Locust</span></div>
+            <div class="link-row">
+              <a href="#" title="Add your GitHub link">GitHub ↗</a>
+              <a href="#" title="Add your report/demo link">Report ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">1 month</p>
+            <h3>BirdTag</h3>
+            <p class="org">Intelligent media labelling system</p>
+          </div>
+          <div class="line-body">
+            <span class="badge badge--neutral">Demo-ready</span>
+            <p>Co-designed a serverless AWS architecture — S3 triggers, Lambda, DynamoDB, Cognito, and SNS — for automated bird-species tagging across image, audio, and video files. Implemented multi-tag AND-logic search, bulk tagging, and cascading deletion, and documented a corrupted-file validation gap as a known next step rather than leaving it unsaid.</p>
+            <div class="tag-row"><span>S3</span><span>Lambda</span><span>DynamoDB</span><span>Cognito</span><span>SNS</span></div>
+            <div class="link-row">
+              <a href="#" title="Add your GitHub link">GitHub ↗</a>
+              <a href="#" title="Add your demo link">Demo ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="dots"><span></span><span></span><span></span><span></span></div>
+        <h2>Experience</h2>
+      </div>
+      <div class="line-list">
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">2026 – Present</p>
+            <h3>AI Agent Engineering Extern</h3>
+            <p class="org">Wayfair × Extern</p>
+          </div>
+          <div class="line-body">
+            <span class="badge badge--accent">Current</span>
+            <p>Selected for Wayfair's "AI Agent Engineering for Business Intelligence" externship, delivered through Extern. Working on AI automation and intelligent agent workflows under guidance from Wayfair's Operations team.</p>
+          </div>
+        </div>
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">Sep 2020 – Jun 2023</p>
+            <h3>Banking Specialist</h3>
+            <p class="org">China Construction Bank (Asia)</p>
+          </div>
+          <div class="line-body">
+            <p>Processed 70+ daily transactions and managed end-to-end banking relationships for 400+ SME and institutional clients, including cross-border FX payments averaging USD 500,000 a week and AML due-diligence investigations on flagged accounts.</p>
+            <p>Built the branch's first foreign-exchange business unit from zero and drafted its FX SOP documentation, resolved a 3-month cross-agency registration deadlock, and lifted wealth-management product uptake by 20% within a managed VIP portfolio.</p>
+          </div>
+        </div>
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">Jun – Sep 2020</p>
+            <h3>Product Development Assistant</h3>
+            <p class="org">China Construction Bank (Asia)</p>
+          </div>
+          <div class="line-body">
+            <p>Defined core features and page-flow design for a government-facing civic services app — registration/login, digital certificate, and payment modules — using Axure, with design training from an Alibaba team. Delivered prototypes for all three modules in close collaboration with UI design and stakeholder teams.</p>
+          </div>
+        </div>
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">Jul – Aug 2019</p>
+            <h3>Marketing Team Member</h3>
+            <p class="org">China Construction Bank (Asia)</p>
+          </div>
+          <div class="line-body">
+            <p>Ran field marketing activities at local markets and onboarded small-business merchants directly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
+        <h2>Education</h2>
+      </div>
+      <div class="line-list">
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">2023 – 2025</p>
+            <h3>Master of Information Technology</h3>
+            <p class="org">Monash University</p>
+          </div>
+          <div class="line-body">
+            <p>Grade 3.063 / 4.0. Focus areas: DevOps and cloud computing.</p>
+          </div>
+        </div>
+        <div class="line-row reveal">
+          <div class="line-label">
+            <p class="when">2016 – 2020</p>
+            <h3>Bachelor of Engineering</h3>
+            <p class="org">Hunan University of Science and Technology</p>
+          </div>
+          <div class="line-body">
+            <p>Information Technology.</p>
+          </div>
+        </div>
+      </div>
+      <div class="inline-block reveal" style="margin-top:44px;">
+        <p class="inline-label">Certifications &amp; awards</p>
+        <p class="inline-list">AWS Certified Solutions Architect – Associate, in progress<span class="sep">·</span>Community Impact Award, Monash Graduate Association, 2025<span class="sep">·</span>Innovation for Impact, Monash University, 2025</p>
+      </div>
+      <div class="inline-block reveal">
+        <p class="inline-label">Other training</p>
+        <p class="inline-list">Cloud Computing &amp; Security (AWS, OCI, Azure, Docker, K8s)<span class="sep">·</span>Algorithms &amp; Programming Foundations (Python)<span class="sep">·</span>Advanced Database Technology<span class="sep">·</span>Internet Applications Development<span class="sep">·</span>Project Management</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTERESTS ===== -->
+  <section class="section" id="interests">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <h2>Outside work</h2>
+      </div>
+      <div class="inline-block reveal">
+        <p class="inline-list">Volunteer Leader, Monash Graduate Association — Nov 2024 to Dec 2025 (recognised with the Community Impact Award)<span class="sep">·</span>Greater Dandenong Volunteer Resource Service — Introduction to Volunteer Training, 2026<span class="sep">·</span>AWS User Group Melbourne<span class="sep">·</span>Toastmasters<span class="sep">·</span>Full-stack Meetup groups</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <footer class="contact wrap" id="contact">
+    <div class="dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h2 class="reveal">Contact</h2>
+    <div class="reveal">
+      <!-- TODO: replace this initials placeholder with an <img src="your-photo.jpg" alt="Sam Su"> for a real photo -->
+      <div class="contact-avatar" aria-hidden="true">SS</div>
+      <p class="contact-name">Sam Su</p>
+      <div class="contact-links">
+        <a href="mailto:yinfang.su.au@gmail.com">yinfang.su.au@gmail.com</a>
+        <a href="tel:+61421510521">0421 510 521</a>
+        <a href="https://www.linkedin.com/in/yinfang-su" target="_blank" rel="noopener">linkedin.com/in/yinfang-su</a>
+        <span>Clayton, VIC 3168</span>
+      </div>
+    </div>
+    <p class="footer-note">Open to Graduate Full-Stack Developer, Junior DevOps Engineer, Cloud/Application Support Engineer, and Associate Cloud Engineer roles in Melbourne. Referee details available on request.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  var sections = ['about','skills','projects','experience','education','contact']
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+  var navAnchors = links.querySelectorAll('a');
+
+  function setActive(id){
+    navAnchors.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  if('IntersectionObserver' in window){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ setActive(entry.target.id); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function(s){ navIo.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>
